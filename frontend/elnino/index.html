@@ -15,20 +15,18 @@
           <img class="project-logo" src="project-logo.png" alt="drberg" />
           <div class="brand-copy">
             <h1>drberg <span class="fork-title">PS5 14.00 - 14.42</span></h1>
-            <p class="creators">by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong></p>
+            <p class="creators">Custom Autoloader Edition</p>
             <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
           </div>
         </div>
         <div class="credits-area">
           <div class="credits" aria-label="Credits">
-            <p><strong>eymenhuda's Fork</strong> — Speed &amp; UI tweaks</p>
-            <p><strong>SSN (Jaden Miller)</strong> — Gave us userland R/W</p>
-            <p><strong>TFujiwara</strong> — Gave NaN subscription for GLM 5.3</p>
-            <p><strong>discodrew</strong> — For using Claude subscription</p>
+            <p><strong>drberg Edition</strong> — Custom UI &amp; Autoloader</p>
+            <p><strong>SSN (Jaden Miller)</strong> — Userland R/W</p>
           </div>
-          <aside class="community-thanks" aria-label="Community thanks">
-            <strong>UnknownLabs community</strong>
-            <span>Thanks for the ride and the fun calls.</span>
+          <aside class="community-thanks" aria-label="Status">
+            <strong>PS5 14.00 – 14.42</strong>
+            <span>Offline WebKit Autoloader</span>
           </aside>
         </div>
       </header>
@@ -44,7 +42,7 @@
         <div class="log-output" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
           <pre id="console"></pre>
         </div>
-        <div class="console-footer"><span>CONSOLE OUTPUT</span><span id="log-count">native bootstrap</span></div>
+        <div class="console-footer"><span>DRBERG CONSOLE OUTPUT</span><span id="log-count">native bootstrap</span></div>
       </section>
 
       <p id="success-banner" class="success-banner" role="status" hidden></p>
@@ -54,14 +52,8 @@
       </p>
     </main>
 
-    <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
-         src/core.js (the logger that writes to #console above) and the rest of the
-         chain, then runs fontranges_main(). All on-screen output goes through #console. -->
     <script>
       (function () {
-        // Offline autoloader: load src/main.js from the AppCache-cached page.
-        // No query string (AppCache keys include the query) and no remote
-        // fallback, so the chain works with no network and no PC.
         const script = document.createElement('script');
         script.src = 'src/main.js';
         script.async = false;
