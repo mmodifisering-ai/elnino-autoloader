@@ -1,17 +1,16 @@
 :root {
   color-scheme: dark;
   --background: transparent;
-  --panel: rgba(0, 0, 0, 0.45);
-  --line: rgba(255, 255, 255, 0.25);
-  --text: #ffffff;
-  --muted: #e0e0e0;
+  --panel: rgba(0, 12, 28, 0.32);
+  --line: rgba(77, 225, 255, 0.45);
+  --text: #4de1ff;
+  --muted: #9beeff;
+  --sao-blue: #4de1ff;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 * { box-sizing: border-box; }
 
-/* Compact scale: ~1rem = 9-10px at 1080p, capped so 4K displays keep the
-   smaller "4K scaling" look instead of blowing the UI up. */
 html {
   height: 100%;
   overflow: hidden;
@@ -31,17 +30,18 @@ body {
   margin: 0;
   overflow: hidden;
   background: transparent;
-  color: var(--text);
+  color: var(--sao-blue);
   font-family: var(--mono);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 168, 255, 0.45);
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto;
-  height: 0.2rem;
-  background: rgba(255, 255, 255, 0.7);
+  height: 0.25rem;
+  background: var(--sao-blue);
 }
 
 .page {
@@ -87,7 +87,7 @@ body::before {
 
 h1 {
   margin: 0;
-  color: #ffffff;
+  color: var(--sao-blue);
   font-family: inherit;
   font-size: clamp(2.2rem, 3.4vmin, 3.4rem);
   line-height: 1.1;
@@ -96,21 +96,20 @@ h1 {
   white-space: normal;
 }
 
-.fork-title { font-size: inherit; font-weight: inherit; }
+.fork-title { font-size: inherit; font-weight: inherit; color: #ffffff; }
 
-.creators { margin: 0; color: var(--muted); font-size: 1.1rem; white-space: nowrap; }
-.creators strong { color: #ffffff; font-weight: 650; }
+.creators { margin: 0; color: var(--muted); font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+.creators strong { color: var(--sao-blue); font-weight: 800; }
 
-/* Autodetected firmware badge, shown under the creators line. */
 .fw-detect {
   margin: 0.2rem 0 0;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: 0.2px;
   color: var(--muted);
 }
-.fw-detect.fw-ok { color: #ffffff; }
-.fw-detect.fw-bad { color: #bcbcbc; }
+.fw-detect.fw-ok { color: var(--sao-blue); }
+.fw-detect.fw-bad { color: #ff8a8a; }
 
 .credits-area {
   display: flex;
@@ -126,12 +125,12 @@ h1 {
   gap: 0.1rem;
   color: var(--muted);
   font-size: 0.98rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.35;
 }
 
 .credits p { margin: 0; }
-.credits strong { color: #ffffff; font-weight: 650; }
+.credits strong { color: var(--sao-blue); font-weight: 800; }
 
 .community-thanks {
   display: flex;
@@ -141,11 +140,12 @@ h1 {
   border-left: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.98rem;
+  font-weight: 700;
   line-height: 1.35;
   text-align: left;
 }
 
-.community-thanks strong { color: #ffffff; font-weight: 650; }
+.community-thanks strong { color: var(--sao-blue); font-weight: 800; }
 
 .console {
   display: flex;
@@ -155,8 +155,9 @@ h1 {
   min-height: 0;
   max-height: none;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 12, 28, 0.32);
+  border: 1px solid rgba(77, 225, 255, 0.55);
+  box-shadow: 0 0 16px rgba(0, 168, 255, 0.25);
   border-radius: 0;
 }
 
@@ -170,8 +171,8 @@ h1 {
 .console-header {
   height: 3.2rem;
   padding: 0 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(77, 225, 255, 0.35);
+  background: rgba(0, 18, 40, 0.35);
 }
 
 .console-heading { display: flex; align-items: center; gap: 0.6rem; }
@@ -181,19 +182,19 @@ h1 {
   place-items: center;
   width: 1.8rem;
   height: 1.8rem;
-  background: rgba(255, 255, 255, 0.85);
-  color: #000000;
+  background: var(--sao-blue);
+  color: #00101f;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.85rem;
   line-height: 1;
   text-shadow: none;
 }
 
-h2 { margin: 0; color: #ffffff; font-family: inherit; font-size: 1.15rem; font-weight: 750; letter-spacing: -0.02em; }
+h2 { margin: 0; color: var(--sao-blue); font-family: inherit; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
 
-.console-status { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.95rem; font-weight: 600; }
-.status-dot { width: 0.6rem; height: 0.6rem; background: #ffffff; }
+.console-status { display: flex; align-items: center; gap: 0.5rem; color: var(--sao-blue); font-size: 0.95rem; font-weight: 700; }
+.status-dot { width: 0.6rem; height: 0.6rem; background: var(--sao-blue); }
 
 .log-output {
   flex: 1;
@@ -201,16 +202,17 @@ h2 { margin: 0; color: #ffffff; font-family: inherit; font-size: 1.15rem; font-w
   overflow-y: auto;
   padding: 0.6rem 1.2rem 0.15rem;
   background: transparent;
-  color: #ffffff;
+  color: var(--sao-blue);
   font-family: var(--mono);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
+  font-weight: 700;
   line-height: 1.45;
-  scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+  scrollbar-color: rgba(77, 225, 255, 0.6) transparent;
 }
 
 .log-output::-webkit-scrollbar { width: 0.6rem; }
-.log-output::-webkit-scrollbar-track { background: transparent; border-left: 1px solid rgba(255, 255, 255, 0.2); }
-.log-output::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.5); }
+.log-output::-webkit-scrollbar-track { background: transparent; border-left: 1px solid rgba(77, 225, 255, 0.25); }
+.log-output::-webkit-scrollbar-thumb { background: rgba(77, 225, 255, 0.6); }
 
 #console {
   margin: 0;
@@ -219,41 +221,42 @@ h2 { margin: 0; color: #ffffff; font-family: inherit; font-size: 1.15rem; font-w
   background: transparent;
   font-family: var(--mono);
   font-size: 1.4rem;
+  font-weight: 700;
   line-height: 1.45;
-  color: #ffffff;
+  color: var(--sao-blue);
 }
-#console .log-err { color: #ffffff; font-weight: 700; }
+#console .log-err { color: #ff7b7b; font-weight: 800; }
 
 .restart-banner, .success-banner {
   margin: 0.4rem 0 0;
   padding: 0.6rem 1rem;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  color: #ffffff;
-  font-size: 1.1rem;
-  font-weight: 600;
+  background: rgba(0, 15, 35, 0.55);
+  border: 1px solid var(--sao-blue);
+  color: var(--sao-blue);
+  font-size: 1.15rem;
+  font-weight: 700;
   text-align: center;
   flex: none;
 }
-.success-banner { font-weight: 700; }
+.success-banner { font-weight: 800; }
 
-.empty-state { margin: 0; color: var(--muted); }
+.empty-state { margin: 0; color: var(--muted); font-weight: 700; }
 .ellipsis { letter-spacing: 0.1em; }
-.log-entry { display: flex; gap: 1rem; margin: 0 0 0.4rem; overflow-wrap: anywhere; }
-.log-time { flex: none; color: #d0d0d0; }
-.log-milliseconds { color: #b0b0b0; }
-.log-message { color: #ffffff; }
-.log-entry[data-level="error"] .log-message,
-.log-entry[data-level="success"] .log-message { color: #ffffff; font-weight: 700; }
+.log-entry { display: flex; gap: 1rem; margin: 0 0 0.4rem; overflow-wrap: anywhere; font-weight: 700; }
+.log-time { flex: none; color: #9beeff; font-weight: 700; }
+.log-milliseconds { color: #7ad7f0; font-weight: 700; }
+.log-message { color: var(--sao-blue); font-weight: 700; }
+.log-entry[data-level="error"] .log-message { color: #ff7b7b; font-weight: 800; }
+.log-entry[data-level="success"] .log-message { color: #7dffb3; font-weight: 800; }
 
 .console-footer {
   height: 2.2rem;
   padding: 0 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--muted);
+  border-top: 1px solid rgba(77, 225, 255, 0.35);
+  background: rgba(0, 18, 40, 0.35);
+  color: var(--sao-blue);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
 }
 
