@@ -1,11 +1,11 @@
 {
     "titleId": "ELNA00001",
     "applicationCategoryType": 65536,
-    "deeplinkUri": "http://127.0.0.1:18183/app/index.html",
+    "deeplinkUri": "http://127.0.0",
     "localizedParameters": {
         "defaultLanguage": "en-US",
         "en-US": {
-            "titleName": "drberg v[[VERSION_PLACEHOLDER]]"
+            "titleName": "drbergs Auto Loader 1.0.5"
         }
     }
 }
